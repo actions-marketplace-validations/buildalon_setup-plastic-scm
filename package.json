@@ -1,6 +1,6 @@
 {
   "name": "setup-plastic-scm",
-  "version": "1.1.0",
+  "version": "2.0.3",
   "description": "A GitHub action to setup and install Plastic SCM (Unity VCS).",
   "author": "buildalon",
   "license": "MIT",
@@ -15,23 +15,24 @@
   "main": "dist/index.js",
   "keywords": [],
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/exec": "^1.1.1",
-    "@actions/glob": "^0.5.1",
-    "@actions/tool-cache": "^2.0.2"
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
+    "@actions/io": "^3.0.2",
+    "@actions/tool-cache": "^4.0.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.0.6"
   },
   "devDependencies": {
-    "@types/node": "^24.12.4",
-    "@vercel/ncc": "^0.34.0",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
     "shx": "^0.4.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "build": "npm run clean && npm run bundle",
-    "bundle": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
-    "clean": "npm install && shx rm -rf dist/ out/ node_modules/ && npm ci"
-  },
-  "overrides": {
-    "@actions/http-client": "^3.0.2"
+    "bundle": "tsc --noEmit && node scripts/bundle.cjs",
+    "clean": "npm install && shx rm -rf dist/ out/ node_modules/ && npm ci",
+    "typecheck": "tsc --noEmit"
   }
 }
